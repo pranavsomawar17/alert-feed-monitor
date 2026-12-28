@@ -1,7 +1,15 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.coverage
+*.py[cod]
 .env
 .env.*
 !.env.example
 *.log
+*.sqlite3*
+*.db
+*.pem
+*.key
+demo.html
+dist/

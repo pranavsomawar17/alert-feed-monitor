@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "observed_at": "2026-04-15T08:00:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1001", "event": "Wind Advisory", "areaDesc": "North Valley", "messageType": "Alert", "sent": "2026-04-15T07:57:59Z", "expires": "2026-04-15T15:57:59Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1002", "event": "Flood Watch", "areaDesc": "Cedar Basin", "messageType": "Alert", "sent": "2026-04-15T07:57:58Z", "expires": "2026-04-15T15:57:58Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1003", "event": "Dense Fog Advisory", "areaDesc": "Lake District", "messageType": "Alert", "sent": "2026-04-15T07:57:57Z", "expires": "2026-04-15T15:57:57Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1004", "event": "High Surf Advisory", "areaDesc": "Bay Point", "messageType": "Alert", "sent": "2026-04-15T07:57:56Z", "expires": "2026-04-15T15:57:56Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T08:15:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1005", "event": "Winter Storm Watch", "areaDesc": "Granite Ridge", "messageType": "Alert", "sent": "2026-04-15T08:12:55Z", "expires": "2026-04-15T16:12:55Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1006", "event": "Heat Advisory", "areaDesc": "River Plains", "messageType": "Alert", "sent": "2026-04-15T08:12:54Z", "expires": "2026-04-15T16:12:54Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1007", "event": "Coastal Flood Advisory", "areaDesc": "South Harbor", "messageType": "Alert", "sent": "2026-04-15T08:12:53Z", "expires": "2026-04-15T16:12:53Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T08:30:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1008", "event": "Fire Weather Watch", "areaDesc": "Pine Valley", "messageType": "Alert", "sent": "2026-04-15T08:27:52Z", "expires": "2026-04-15T16:27:52Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1009", "event": "High Wind Warning", "areaDesc": "Summit Pass", "messageType": "Alert", "sent": "2026-04-15T08:27:51Z", "expires": "2026-04-15T16:27:51Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1003", "event": "Dense Fog Advisory", "areaDesc": "Lake District", "messageType": "Alert", "sent": "2026-04-15T07:57:57Z", "expires": "2026-04-15T15:57:57Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1010", "event": "Flash Flood Watch", "areaDesc": "Willow Creek", "messageType": "Alert", "sent": "2026-04-15T08:27:50Z", "expires": "2026-04-15T16:27:50Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1011", "event": "Freeze Warning", "areaDesc": "Maple County", "messageType": "Alert", "sent": "2026-04-15T08:27:49Z", "expires": "2026-04-15T16:27:49Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T08:45:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1012", "event": "Thunderstorm Watch", "areaDesc": "West County", "messageType": "Alert", "sent": "2026-04-15T08:42:48Z", "expires": "2026-04-15T16:42:48Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1013", "event": "Special Weather Statement", "areaDesc": "Silver Lake", "messageType": "Alert", "sent": "2026-04-15T07:59:47Z", "expires": "2026-04-15T08:29:47Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T09:00:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1014", "event": "Flood Warning", "areaDesc": "East Fork", "messageType": "Alert", "sent": "2026-04-15T08:57:46Z", "expires": "2026-04-15T16:57:46Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1015", "event": "Dust Storm Warning", "areaDesc": "Dry Creek", "messageType": "Alert", "sent": "2026-04-15T08:57:45Z", "expires": "2026-04-15T16:57:45Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1016", "event": "Flood Watch", "areaDesc": "Cedar Basin", "messageType": "Update", "sent": "2026-04-15T08:57:44Z", "expires": "2026-04-15T16:57:44Z", "references": [{"identifier": "SIM-1002", "sent": "2026-04-15T07:57:58Z", "sender": "synthetic-office"}]}},
+      {"type": "Feature", "properties": {"id": "SIM-1017", "event": "Frost Advisory", "areaDesc": "Oak Valley", "messageType": "Alert", "sent": "2026-04-15T08:57:43Z", "expires": "2026-04-15T16:57:43Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T09:15:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1018", "event": "Snow Squall Warning", "areaDesc": "Rocky Pass", "messageType": "Update", "sent": "2026-04-15T09:12:42Z", "expires": "2026-04-15T17:12:42Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1019", "event": "Gale Warning", "areaDesc": "West Bay", "messageType": "Alert", "sent": "2026-04-15T09:12:41Z", "expires": "2026-04-15T17:12:41Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1020", "event": "Red Flag Warning", "areaDesc": "Clearwater", "messageType": "Alert", "sent": "2026-04-15T09:12:40Z", "expires": "2026-04-15T17:12:40Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T09:30:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1021", "event": "High Surf Warning", "areaDesc": "Sunset Beach", "messageType": "Alert", "sent": "2026-04-15T09:27:39Z", "expires": "2026-04-15T17:27:39Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1005", "event": "Winter Storm Watch", "areaDesc": "Granite Ridge", "messageType": "Alert", "sent": "2026-04-15T08:12:55Z", "expires": "2026-04-15T16:12:55Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1022", "event": "Air Quality Alert", "areaDesc": "Golden Valley", "messageType": "Alert", "sent": "2026-04-15T09:27:38Z", "expires": "2026-04-15T17:27:38Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1023", "event": "Blizzard Warning", "areaDesc": "Evergreen Peak", "messageType": "Alert", "sent": "2026-04-15T09:27:37Z", "expires": "2026-04-15T17:27:37Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1024", "event": "Small Craft Advisory", "areaDesc": "East Bay", "messageType": "Alert", "sent": "2026-04-15T09:27:36Z", "expires": "2026-04-15T17:27:36Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1025", "event": "Wind Advisory", "areaDesc": "North Valley", "messageType": "Alert", "sent": "2026-04-15T09:27:35Z", "expires": "2026-04-15T17:27:35Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T09:45:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1026", "event": "Flood Watch", "areaDesc": "Cedar Basin", "messageType": "Alert", "sent": "2026-04-15T09:42:34Z", "expires": "2026-04-15T17:42:34Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1027", "event": "Dense Fog Advisory", "areaDesc": "Lake District", "messageType": "Alert", "sent": "2026-04-15T09:42:33Z", "expires": "2026-04-15T17:42:33Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1028", "event": "Coastal Flood Advisory", "areaDesc": "South Harbor", "messageType": "Cancel", "sent": "2026-04-15T09:42:32Z", "expires": "2026-04-15T17:42:32Z", "references": [{"identifier": "SIM-1007", "sent": "2026-04-15T08:12:53Z", "sender": "synthetic-office"}]}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T10:00:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1029", "event": "Winter Storm Watch", "areaDesc": "Granite Ridge", "messageType": "Alert", "sent": "2026-04-15T09:57:31Z", "expires": "2026-04-15T17:57:31Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1030", "event": "Heat Advisory", "areaDesc": "River Plains", "messageType": "Alert", "sent": "2026-04-15T09:14:30Z", "expires": "2026-04-15T09:44:30Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1031", "event": "Coastal Flood Advisory", "areaDesc": "South Harbor", "messageType": "Alert", "sent": "2026-04-15T09:57:29Z", "expires": "2026-04-15T17:57:29Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1024", "event": "Small Craft Advisory", "areaDesc": "East Bay", "messageType": "Alert", "sent": "2026-04-15T09:27:36Z", "expires": "2026-04-15T17:27:36Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1032", "event": "Fire Weather Watch", "areaDesc": "Pine Valley", "messageType": "Alert", "sent": "2026-04-15T09:57:28Z", "expires": "2026-04-15T17:57:28Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T10:15:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1033", "event": "High Wind Warning", "areaDesc": "Summit Pass", "messageType": "Alert", "sent": "2026-04-15T10:12:27Z", "expires": "2026-04-15T18:12:27Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1034", "event": "Flash Flood Watch", "areaDesc": "Willow Creek", "messageType": "Alert", "sent": "2026-04-15T10:12:26Z", "expires": "2026-04-15T18:12:26Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1035", "event": "High Surf Advisory", "areaDesc": "Bay Point", "messageType": "Update", "sent": "2026-04-15T10:12:25Z", "expires": "2026-04-15T18:12:25Z", "references": [{"identifier": "SIM-1004", "sent": "2026-04-15T07:57:56Z", "sender": "synthetic-office"}]}},
+      {"type": "Feature", "properties": {"id": "SIM-1036", "event": "Wind Advisory", "areaDesc": "North Valley", "messageType": "Update", "sent": "2026-04-15T10:12:24Z", "expires": "2026-04-15T18:12:24Z", "references": [{"identifier": "SIM-1001", "sent": "2026-04-15T10:15:00Z", "sender": "synthetic-office"}]}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T10:30:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1037", "event": "Special Weather Statement", "areaDesc": "Silver Lake", "messageType": "Alert", "sent": "2026-04-15T10:27:23Z", "expires": "2026-04-15T18:27:23Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1007", "event": "Coastal Flood Advisory", "areaDesc": "South Harbor", "messageType": "Alert", "sent": "2026-04-15T08:12:53Z", "expires": "2026-04-15T16:12:53Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1039", "event": "Dust Storm Warning", "areaDesc": "Dry Creek", "messageType": "Alert", "sent": "2026-04-15T10:27:21Z", "expires": "2026-04-15T18:27:21Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1040", "event": "Lake Wind Advisory", "areaDesc": "Timber Lake", "messageType": "Alert", "sent": "2026-04-15T10:27:20Z", "expires": "2026-04-15T18:27:20Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1041", "event": "Frost Advisory", "areaDesc": "Oak Valley", "messageType": "Alert", "sent": "2026-04-15T10:27:19Z", "expires": "2026-04-15T18:27:19Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1042", "event": "Snow Squall Warning", "areaDesc": "Rocky Pass", "messageType": "Alert", "sent": "2026-04-15T10:27:18Z", "expires": "2026-04-15T18:27:18Z", "references": []}}
+    ]
+  },
+  {
+    "observed_at": "2026-04-15T10:45:00Z",
+    "features": [
+      {"type": "Feature", "properties": {"id": "SIM-1043", "event": "Gale Warning", "areaDesc": "West Bay", "messageType": "Alert", "sent": "2026-04-15T10:42:17Z", "expires": "2026-04-15T18:42:17Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1041", "event": "Frost Advisory", "areaDesc": "Oak Valley", "messageType": "Alert", "sent": "2026-04-15T10:27:19Z", "expires": "2026-04-15T18:27:19Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1044", "event": "Red Flag Warning", "areaDesc": "Clearwater", "messageType": "Alert", "sent": "2026-04-15T09:59:16Z", "expires": "2026-04-15T10:29:16Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1045", "event": "High Surf Warning", "areaDesc": "Sunset Beach", "messageType": "Update", "sent": "2026-04-15T10:42:15Z", "expires": "2026-04-15T18:42:15Z", "references": []}},
+      {"type": "Feature", "properties": {"id": "SIM-1046", "event": "Air Quality Alert", "areaDesc": "Golden Valley", "messageType": "Alert", "sent": "2026-04-15T10:42:14Z", "expires": "2026-04-15T18:42:14Z", "references": []}}
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -v
+      - run: python -m monitor replay
+      - run: python -m monitor export
+      - run: node --check monitor/static/app.js
+      - run: node --test tests/dashboard.test.cjs
+      - name: Test the local web server
+        run: |
+          python -m monitor serve &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8000/api/health
+          curl -fsS http://127.0.0.1:8000/api/report | python -c 'import json,sys; assert json.load(sys.stdin)["total"] == 50'
+
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the storage contract on PostgreSQL 16
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          trap 'docker compose down --volumes' EXIT
+          docker compose build app
+          docker compose run --rm app sh -c 'TEST_DATABASE_URL="$DATABASE_URL" python -m unittest discover -v'

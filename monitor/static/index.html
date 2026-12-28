@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AlertIntegrity · Feed monitor</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="#overview" class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#64eed0"/>
+          <path d="M5 19h7l4-10 5 18 4-10h6" fill="none" stroke="#102938" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>AlertIntegrity
+      </a>
+      <nav aria-label="Monitor">
+        <a id="overviewLink" href="#overview"><i data-icon="grid"></i>Overview</a>
+        <a id="historyLink" href="#history"><i data-icon="history"></i>Poll history</a>
+        <button id="rules"><i data-icon="book"></i>Check rules</button>
+      </nav>
+      <div class="mode" id="mode">Loading</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div><h1 id="title">Feed overview</h1><p id="subtitle">Checking monitor status…</p></div>
+      <div class="actions">
+        <button class="btn" id="download" disabled><i data-icon="download"></i>Export JSON</button>
+        <button class="btn primary" id="run" disabled><i data-icon="play"></i>Run replay</button>
+      </div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <section id="overview" aria-label="Feed overview" hidden>
+      <div id="metrics" class="metrics"></div>
+      <div class="panels">
+        <section class="panel activity">
+          <div class="line">
+            <h2>Feed activity</h2>
+            <div class="legend"><span>Passed</span><span>Flagged</span></div>
+          </div>
+          <div id="chart"></div>
+          <div class="caption" id="chartNote"></div>
+        </section>
+        <section class="panel health">
+          <div class="line"><h2>Monitor health</h2><span id="state" role="status"></span></div>
+          <dl id="info"></dl>
+        </section>
+      </div>
+      <section class="panel log" id="observations">
+        <div class="toolbar">
+          <h2>Alert log <span id="matchCount"></span></h2>
+          <div class="filters">
+            <label class="search"><i data-icon="search"></i>
+              <input type="search" id="search" placeholder="Search alerts, areas, IDs…" aria-label="Search alerts, areas or source IDs">
+            </label>
+            <select id="filter" aria-label="Filter by result">
+              <option value="all">All results</option><option value="flagged">Flagged</option>
+              <option value="duplicate">Duplicate</option><option value="stale">Outdated</option>
+              <option value="malformed">Malformed</option><option value="passed">Passed</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll">
+          <table aria-label="Checked alerts">
+            <thead><tr><th>Event / Area</th><th>Source ID</th><th>Type</th><th>Updated (UTC)</th><th>Result</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="range" aria-live="polite"></span>
+          <div><button id="previous" class="btn" aria-label="Previous page"><i data-icon="left"></i></button>
+            <span id="page"></span><button id="next" class="btn" aria-label="Next page"><i data-icon="right"></i></button></div>
+        </div>
+      </section>
+    </section>
+    <section class="panel log" id="history" hidden>
+      <div class="toolbar"><h2>Recent polls</h2><span id="pollCount"></span></div>
+      <div class="scroll">
+        <table aria-label="Poll history">
+          <thead><tr><th>Observed (UTC)</th><th>Result</th><th>Checked</th><th>Flagged</th><th>Notes</th></tr></thead>
+          <tbody id="polls"></tbody>
+        </table>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to view this dashboard, or run python -m monitor replay.</noscript>
+    <footer><span>For feed quality review only. AlertIntegrity cannot verify emergencies or issue warnings.</span>
+      <div class="links">
+      <a href="https://api.weather.gov/alerts/active?area=CA" target="_blank" rel="noopener">Official NWS feed <i data-icon="external"></i></a>
+      <a href="https://www.weather.gov/documentation/services-web-alerts" target="_blank" rel="noopener">NWS documentation <i data-icon="external"></i></a>
+      </div>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialogTitle">
+    <div class="line"><h2 id="dialogTitle">Observation</h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

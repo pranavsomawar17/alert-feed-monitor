@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!monitor/
+!monitor/*.py
+!monitor/static/
+!monitor/static/*
+!db/
+!db/schema.sql
+!tests/
+!tests/*.py
+!tests/fixtures/
+!tests/fixtures/alerts.json
+**/__pycache__/
+**/*.pyc
+**/.env*

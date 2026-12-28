@@ -1,0 +1,2 @@
+# Optional for PostgreSQL mode only. Replay and SQLite use the standard library.
+psycopg[binary]==3.2.9
