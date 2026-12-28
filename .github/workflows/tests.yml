@@ -17,6 +17,7 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m monitor replay
       - run: python -m monitor export
+      - run: git diff --exit-code -- demo.html
       - run: node --check monitor/static/app.js
       - run: node --test tests/dashboard.test.cjs
       - name: Test the local web server

@@ -6,7 +6,9 @@ A Python quality monitor for public alert feeds. It checks how alert revisions a
 
 ## Try the demo
 
-From the repository root, use Python 3.11+ with SQLite 3.35+. The demo needs no installation, credentials or network access.
+Open [demo.html](demo.html) from your downloaded project folder in a browser. It includes the dashboard and checked synthetic results. No installation, credentials or network access are needed.
+
+To run the dashboard with its API, use Python 3.11+ with SQLite 3.35+ from the repository root.
 
 ```bash
 python3 -m monitor
@@ -14,7 +16,7 @@ python3 -m monitor
 
 Open [localhost:8000](http://127.0.0.1:8000). Stop with Ctrl+C. To change the port, use `python3 -m monitor serve --port 8080`.
 
-For a standalone copy, run `python3 -m monitor export` and open **demo.html** in a browser. The page includes the dashboard, static assets and checked synthetic results. It makes no background requests. Regenerate it after changing the code or fixture.
+After changing the dashboard, rules or fixture, run `python3 -m monitor export` and commit the updated demo. CI checks that it matches the generated output.
 
 ### What to look for
 
@@ -146,7 +148,7 @@ docker compose run --rm app sh -c 'TEST_DATABASE_URL="$DATABASE_URL" python -m u
 ## Privacy and limitations
 
 - The collector keeps public event and area labels, identifiers, revision times, findings and poll metadata. It omits raw payloads, sender contacts, descriptions, instructions and geometry. It does not log visitor IPs or search terms. Keep personal data out of custom fixtures.
-- Local credentials, databases and exports are ignored by Git. The demo export contains only the bundled synthetic dataset. Do not share a live export without reviewing it.
+- Local credentials and databases are ignored by Git. The demo export contains only the bundled synthetic dataset. Do not share a live export without reviewing it.
 - This is a single-source, local review tool. The built-in HTTP server has no authentication or TLS. Keep it on loopback. The Compose setup is for local development.
 - The collector accepts one snapshot up to 8 MiB and 2,000 features with a 15-second socket timeout. It rejects redirects and paginated snapshots. An unreachable or invalid feed is recorded as a failed attempt.
 - Polling can miss short-lived revisions and cancellations. Checks use observed history and a subset of CAP fields. Similar wording under different IDs is not deduplicated. A valid response can still be incomplete or delayed.

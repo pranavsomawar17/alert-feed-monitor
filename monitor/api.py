@@ -126,6 +126,6 @@ def export_html():
     js = (STATIC / "app.js").read_text(encoding="utf-8")
     data = json.dumps(replay(), separators=(",", ":")).replace("<", r"\u003c")
     page = page.replace('<link rel="stylesheet" href="/style.css">', f"<style>{css}</style>")
-    page = page.replace('<link rel="icon" href="/mark.svg">', "")
+    page = page.replace('  <link rel="icon" href="/mark.svg">', "")
     return page.replace('<script src="/app.js" defer></script>',
                         f"<script>window.offlineReport={data};</script><script>{js}</script>")
