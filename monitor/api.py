@@ -36,9 +36,14 @@ def poll(store):
 def worker(store, stop):
     while not stop.is_set():
         try:
-            poll(store)
-        except Exception:
-            print("Poll could not be recorded. Check the database connection.", file=sys.stderr)
+            success = poll(store)
+        except Exception as exc:
+            count = store.worker_result(False, unsaved=True)
+            # Exception text can contain credentials or upstream payloads.
+            print(f"Poll failed ({type(exc).__name__}). Consecutive failures: {count}.",
+                  file=sys.stderr)
+        else:
+            store.worker_result(success)
         stop.wait(POLL_SECONDS)
 
 
@@ -86,7 +91,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             code, mime, data = route(self.path, self.server.store, self.server.live)
         except Exception:
-            code, mime, data = json_response({"error": "Monitor data unavailable."}, 503)
+            if self.server.live and self.path.partition("?")[0] in ("/api/health", "/api/report"):
+                code, mime, data = json_response(self.server.store.unavailable_health(), 503)
+            else:
+                code, mime, data = json_response({"error": "Monitor data unavailable."}, 503)
         self.send_response(code)
         self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))

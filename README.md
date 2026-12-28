@@ -125,7 +125,7 @@ All times are UTC. The default server returns replay data. Use `serve --live` fo
 | `/api/health` | Last attempt, last success, source update if supplied, storage and polling interval |
 | `/api/replay` | Fresh replay of the built-in fixture with no live database writes |
 
-Health returns HTTP 200 for `healthy` or `replay`, and 503 for `waiting`, `degraded` or `overdue`. A failed poll preserves the previous successful records. An empty, well-formed snapshot counts as success. After six minutes without a new success, a previously healthy feed becomes overdue. Health measures collection, independently of item quality. The activity chart covers up to 12 complete recent polls. The summary cards cover the observation window.
+Health returns HTTP 200 for `healthy` or `replay`, and 503 for `waiting`, `degraded` or `overdue`. A failed poll preserves the previous successful records. The live worker tracks consecutive feed, processing and storage failures in memory. The first failure marks health degraded, even if the database write fails. The count resets after a successful poll or a process restart. An empty, well-formed snapshot counts as success. After six minutes without a new success, a previously healthy feed becomes overdue. Health measures collection, independently of item quality. The activity chart covers up to 12 complete recent polls. The summary cards cover the observation window.
 
 ## Tests
 

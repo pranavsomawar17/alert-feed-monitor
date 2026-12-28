@@ -1,10 +1,10 @@
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from monitor.api import Handler, poll, route
+from monitor.api import Handler, poll, route, worker
 from monitor.feed import FeedError
 from monitor.store import Store
 from tests.test_checks import NOW, feature
@@ -58,6 +58,38 @@ class ApiTests(unittest.TestCase):
                 self.assertIn(f"Content-Length: {len(body)}".encode(),headers)
                 self.assertTrue(body)
 
+    def test_worker_reports_failures_and_recovers(self):
+        stop = Mock()
+        stop.is_set.side_effect = [False, False, False, False, True]
+        outcomes = []
+
+        def capture(_delay):
+            status, _, body = route("/api/health", self.live, True)
+            health = json.loads(body)
+            report = json.loads(route("/api/report", self.live, True)[2])
+            self.assertEqual(report["health"], health)
+            outcomes.append((status, health))
+
+        stop.wait.side_effect = capture
+        record = self.live.record
+
+        def save(*args, **kwargs):
+            if len(outcomes) == 2:
+                raise RuntimeError("sensitive connection details")
+            record(*args, **kwargs)
+
+        with patch("monitor.api.feed.fetch", side_effect=[
+            ([], None), FeedError("Offline."), ([], None), ([], None)
+        ]), patch.object(self.live, "record", side_effect=save), patch("sys.stderr", new_callable=StringIO) as log:
+            worker(self.live, stop)
+        self.assertEqual([code for code, _ in outcomes], [200, 503, 503, 200])
+        self.assertEqual([h["consecutive_failures"] for _, h in outcomes], [0, 1, 2, 0])
+        self.assertEqual(outcomes[2][1]["last_success"], outcomes[0][1]["last_success"])
+        self.assertIn("worker", outcomes[2][1]["error"])
+        self.assertIsNone(outcomes[3][1]["error"])
+        self.assertIn("RuntimeError", log.getvalue())
+        self.assertNotIn("sensitive", log.getvalue() + json.dumps(outcomes))
+
     def test_storage_error_body_is_sanitized(self):
         request = BytesIO(b"GET /api/report HTTP/1.0\r\n\r\n")
         response = BytesIO()
@@ -66,3 +98,6 @@ class ApiTests(unittest.TestCase):
             Handler(client, ("127.0.0.1", 1), SimpleNamespace(store=self.live,live=True))
         self.assertIn(b"503",response.getvalue())
         self.assertNotIn(b"private details",response.getvalue())
+        health = json.loads(response.getvalue().split(b"\r\n\r\n", 1)[1])
+        self.assertEqual(health["status"], "degraded")
+        self.assertEqual(health["consecutive_failures"], 0)

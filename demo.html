@@ -394,6 +394,11 @@ function renderLog() {
   }
 }
 
+function healthMessage(health) {
+  const count = health.consecutive_failures;
+  return health.error + (count ? " Consecutive poll failures: " + count + "." : "");
+}
+
 function render() {
   const isHistory = historyView(), isReplay = data.mode==="replay";
   $("overview").hidden = isHistory;
@@ -408,7 +413,7 @@ function render() {
   $("subtitle").textContent = (isReplay ? "Synthetic data" : "NWS California · Latest 500 checks")+
     (data.health.last_attempt ? "  /  "+date(data.health.last_attempt) : "")+"  /  All times UTC";
   $("notice").hidden = !data.health.error;
-  $("notice").textContent = data.health.error ? data.health.error+" Displaying stored observations." : "";
+  $("notice").textContent = data.health.error ? healthMessage(data.health)+" Displaying stored observations." : "";
   $("download").disabled = Boolean(timer);
   const back = liveServer && isReplay && !timer;
   $("run").disabled = false;
@@ -443,10 +448,20 @@ function inspectRow(r) {
 async function fetchReport(path) {
   if (window.offlineReport) return window.offlineReport;
   const response = await fetch(path,{cache:"no-store"});
-  if (!response.ok) throw Error();
+  if (!response.ok) {
+    const error = new Error();
+    if (response.status===503) error.health = await response.json();
+    throw error;
+  }
   return response.json();
 }
-function failure() {
+function failure(error) {
+  if (error?.health?.status==="degraded") {
+    $("notice").hidden = false;
+    $("notice").textContent = healthMessage(error.health)+" Displayed data may be out of date.";
+    $("state").innerHTML = '<span class="tag degraded">Degraded</span>';
+    return;
+  }
   $("notice").hidden = false;
   $("notice").textContent = "Cannot reach the monitor. Displayed data may be out of date. Refresh to retry.";
   $("state").innerHTML = '<span class="tag degraded">Disconnected</span>';
@@ -459,7 +474,7 @@ async function refresh() {
     data = await fetchReport("/api/report");
     liveServer = data.mode==="live";
     render();
-  } catch { failure(); }
+  } catch (error) { failure(error); }
   finally { loading = false; }
 }
 
@@ -495,7 +510,7 @@ async function run() {
     }
     timer = setInterval(tick,550);
     tick();
-  } catch { failure(); }
+  } catch (error) { failure(error); }
   finally { loading = false; }
 }
 

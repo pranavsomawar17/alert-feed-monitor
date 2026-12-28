@@ -24,6 +24,9 @@ class Store:
     def __init__(self, url=None, *, path=":memory:"):
         self.url = url
         self.lock = RLock()
+        # Keep worker failures visible even if the poll transaction rolls back.
+        self._failures = 0
+        self._unsaved_attempt = None
         self.local = None
         if url:
             if not url.startswith(("postgresql://", "postgres://")):
@@ -50,9 +53,11 @@ class Store:
                     conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
                 elif write:
                     # Serialize concurrent writers across CLI and web processes.
+                    conn.execute("SET LOCAL lock_timeout = '10s'")
                     conn.execute("SELECT pg_advisory_xact_lock(7140301)")
                 else:
                     conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+                    conn.execute("SET LOCAL lock_timeout = '10s'")
 
                 def execute(sql, params=()):
                     if self.url:
@@ -126,6 +131,22 @@ class Store:
                 )
             query("UPDATE polls SET checked=?, flagged=? WHERE id=?", (len(items), flagged, poll_id))
 
+    def worker_result(self, success, *, unsaved=False):
+        with self.lock:
+            self._failures = 0 if success else self._failures + 1
+            self._unsaved_attempt = iso(datetime.now(UTC)) if unsaved else None
+            return self._failures
+
+    def unavailable_health(self):
+        with self.lock:
+            return {
+                "status": "degraded", "consecutive_failures": self._failures,
+                "last_attempt": self._unsaved_attempt, "last_success": None,
+                "source_updated": None, "poll_seconds": POLL_SECONDS,
+                "storage": "PostgreSQL" if self.url else "SQLite",
+                "error": "Monitor storage is unavailable.",
+            }
+
     def health(self, *, clock=None, replay=False):
         with self.transaction() as query:
             return self._health(query, clock, replay)
@@ -137,6 +158,9 @@ class Store:
         error = latest["error"] if latest else None
         if replay:
             state = "replay"
+        elif self._unsaved_attempt:
+            state = "degraded"
+            error = "The worker could not complete the poll. Check processing and storage."
         elif not latest:
             state = "waiting"
         elif error:
@@ -146,7 +170,9 @@ class Store:
         else:
             state = "healthy"
         return {
-            "status": state, "last_attempt": utc(latest["observed_at"]) if latest else None,
+            "status": state,
+            **({} if replay else {"consecutive_failures": self._failures}),
+            "last_attempt": self._unsaved_attempt or (utc(latest["observed_at"]) if latest else None),
             "last_success": last_success, "error": error,
             "source_updated": utc(success["source_updated"]) if success else None,
             "storage": "In memory" if replay else ("PostgreSQL" if self.url else "SQLite"),
